@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Print Autopsy</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#/">Print Autopsy</a>
+    <div id="printer" class="printer"></div>
+    <div class="actions">
+      <button id="btn-upload" class="btn">Upload a timelapse</button>
+      <button id="btn-settings" class="btn">Settings</button>
+    </div>
+  </header>
+
+  <div id="notices" class="notices"></div>
+  <main id="view"></main>
+
+  <dialog id="dlg-settings">
+    <form id="form-settings" method="dialog">
+      <h2>Settings</h2>
+      <label>Printer IP address
+        <span class="row">
+          <input name="printerIp" placeholder="192.168.1.50" autocomplete="off">
+          <button type="button" id="btn-scan" class="btn">Find printer</button>
+        </span>
+        <small id="scan-result"></small>
+      </label>
+      <label>Printer access code
+        <input name="accessCode" type="password" autocomplete="off">
+        <small>On the printer's screen under Settings, in the LAN or network section.</small>
+      </label>
+      <label>Anthropic API key
+        <input name="anthropicApiKey" type="password" autocomplete="off">
+        <small id="key-hint">Used for the AI breakdown. Create one at console.anthropic.com.</small>
+      </label>
+      <label>Analyze automatically
+        <select name="analyzeMode">
+          <option value="problems">Failed and cancelled prints</option>
+          <option value="all">Every print</option>
+          <option value="manual">Never (only when I click Analyze)</option>
+        </select>
+      </label>
+      <label>G-code given to the AI
+        <select name="gcodeDetail">
+          <option value="max">Maximum: settings, every layer, and the most raw G-code that fits</option>
+          <option value="standard">Standard: settings, every layer, and raw G-code near the failure</option>
+          <option value="off">None: camera frames only</option>
+        </select>
+        <small>More G-code costs more per analysis. Only applies to prints that have a sliced file attached.</small>
+      </label>
+      <label>Model
+        <input name="model" autocomplete="off">
+      </label>
+      <p id="settings-error" class="error"></p>
+      <div class="dlg-actions">
+        <button type="button" class="btn" data-close>Cancel</button>
+        <button type="submit" class="btn primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-upload">
+    <form id="form-upload" method="dialog">
+      <h2>Upload a timelapse</h2>
+      <p class="muted">Add a timelapse video from any print to get the same frame viewer and AI breakdown.</p>
+      <label>Video file
+        <input name="video" type="file" accept=".mp4,.avi,.mov,.mkv,video/*" required>
+      </label>
+      <label>Name
+        <input name="name" placeholder="Optional" autocomplete="off">
+      </label>
+      <label>How did the print turn out?
+        <select name="status">
+          <option value="failed">It failed</option>
+          <option value="finished">It finished</option>
+        </select>
+      </label>
+      <p id="upload-error" class="error"></p>
+      <div class="dlg-actions">
+        <button type="button" class="btn" data-close>Cancel</button>
+        <button type="submit" class="btn primary">Upload</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>

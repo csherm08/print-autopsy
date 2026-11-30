@@ -1,0 +1,27 @@
+{
+  "name": "print-autopsy",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Watches a Bambu Lab printer, pulls the timelapse of every problem print, and has an AI explain what went wrong.",
+  "scripts": {
+    "start": "tsx src/server.ts",
+    "dev": "tsx watch src/server.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "@hono/node-server": "^2.1.11",
+    "basic-ftp": "^6.2.6",
+    "fflate": "^0.8.3",
+    "ffmpeg-static": "^5.3.0",
+    "hono": "^4.13.23",
+    "mqtt": "^5.17.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
