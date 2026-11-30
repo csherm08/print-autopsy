@@ -1,12 +1,23 @@
 # Print Autopsy
 
+[![Print Autopsy: a 20-second tour](docs/brag.gif)](docs/brag.mp4)
+
+**[Watch the 20-second video with sound](docs/brag.mp4)**
+
 Watches a Bambu Lab printer on your network, photographs every print layer by layer, and has an AI
 explain what went wrong on the ones that fail or get cancelled.
 
+The camera frames and G-code in the video are from a real print recorded by the app. The AI
+breakdown shown is an example, labelled as such.
+
 ## Run it
 
+    git clone https://github.com/csherm08/print-autopsy.git
+    cd print-autopsy
     npm install
     npm start
+
+Needs Node 23 or newer.
 
 Then open http://127.0.0.1:4777 and fill in Settings: the printer's IP address, its access code,
 and an Anthropic API key. It has to stay running while you print.
@@ -44,3 +55,7 @@ the layer where the problem starts. Settings has three levels for how much raw G
 - `src/pipeline.ts` - what happens when a print ends or a video is uploaded
 - `src/ftp.ts` - timelapse fallback
 - `src/server.ts` - HTTP API and static dashboard (`public/`)
+
+## License
+
+MIT
